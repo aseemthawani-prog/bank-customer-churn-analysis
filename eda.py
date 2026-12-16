@@ -1,17 +1,39 @@
-from pathlib import Path
 import pandas as pd
 
-file_path = Path("European_Bank.csv")
-df = pd.read_csv(file_path)
+# 1. Load dataset
+df = pd.read_csv("data/European_Bank.csv")
 
-print("Rows aur Columns:", df.shape)
-print("\nColumns:", list(df.columns))
-print("\nPehli 5 rows:\n", df.head())
-print("\nMissing values:\n", df.isnull().sum())
+print("=== SHAPE (Rows, Columns) ===")
+print(df.shape)
 
-if "Exited" in df.columns:
-    print("\nExited count:\n", df["Exited"].value_counts())
-    print("\nChurn rate (%):", round(df["Exited"].mean() * 100, 2))
+print("\n=== COLUMNS & DATA TYPES ===")
+print(df.dtypes)
 
-if "Year" in df.columns:
-    print("\nYear wise counts:\n", df["Year"].value_counts().sort_index())
+print("\n=== FIRST 5 ROWS ===")
+print(df.head())
+
+print("\n=== MISSING VALUES ===")
+print(df.isnull().sum())
+
+print("\n=== DUPLICATE ROWS ===")
+print(df.duplicated().sum())
+
+print("\n=== TARGET DISTRIBUTION (Exited) ===")
+print(df["Exited"].value_counts())
+print("\nChurn Rate (%):")
+print((df["Exited"].value_counts(normalize=True) * 100).round(2))
+
+print("\n=== NUMERICAL SUMMARY ===")
+print(df.describe().round(2))
+
+print("\n=== CHURN RATE BY GEOGRAPHY ===")
+print((df.groupby("Geography")["Exited"].mean() * 100).round(2))
+
+print("\n=== CHURN RATE BY GENDER ===")
+print((df.groupby("Gender")["Exited"].mean() * 100).round(2))
+
+print("\n=== CHURN RATE BY IS_ACTIVE_MEMBER ===")
+print((df.groupby("IsActiveMember")["Exited"].mean() * 100).round(2))
+
+print("\n=== CHURN RATE BY NUM_OF_PRODUCTS ===")
+print((df.groupby("NumOfProducts")["Exited"].mean() * 100).round(2))
